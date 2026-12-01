@@ -1,0 +1,5 @@
+.venv/
+data/
+listado_s3.txt
+__pycache__/
+*.nii.gz
