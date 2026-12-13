@@ -65,3 +65,22 @@ Work done so far: file inspection, a timing test of motion correction, an alignm
 ### Not changed
 
 Hypothesis, main comparison (Reapp_Neg_Stim minus Look_Neg_Stim), thresholds (0.025 for each of the two tests), equivalence margin (d = 0.5), session exclusion (head motion above 0.5 mm), and the exploratory status of the whole-brain map.
+
+
+## Amendment 2, 2026-12-13 (before any group-level or contrast analysis)
+
+Diagnostics were run on sub-01 and sub-02 only. Disclosure: by this point the region means of the two contrasts for sub-01 and sub-02 had been printed and seen (two single participants; none of the decisions below uses them). From now on the script writes these values to file and does not print them.
+
+### Findings
+
+- The coverage rule in Amendment 1 (80% of a region inside the functional field of view) cannot discriminate. The field of view is a bounding box that contains both regions entirely for every participant (100%).
+- The inferior frontal gyrus has valid model data in 83.1% (sub-01) and 61.7% (sub-02) of its voxels. The amygdala has 99% to 100%. The region lies fully inside template tissue. Missing voxels sit at the lateral edge: median distance to the nearest valid voxel is 2 mm (sub-01) and 3 mm (sub-02), maximum 7 mm, about one or two functional voxels (3.4375 mm). This is consistent with an edge effect on a thin cortical region, not a missing block of brain.
+- Rigid functional-to-T1w alignment is kept. A similarity transform found a scale of 0.96 and raised coverage only from 52% to 65%, so it was not adopted.
+
+### Decisions
+
+- Coverage is the percentage of a region's voxels with valid model data in at least one usable session. It is reported for every participant and region.
+- A participant is excluded if coverage is below 50% in either region. This threshold was chosen after seeing the coverage of sub-01 and sub-02, and before seeing any contrast result.
+- Region means are computed over voxels with valid data, and the number of voxels is reported per participant.
+- Sensitivity analysis: repeat the two main tests keeping only participants with coverage of at least 70% in both regions.
+- Head motion measure: mean framewise displacement (FD, in mm) returned by `ants.motion_correction` over all volumes of a session. A session is excluded if this mean exceeds 0.5 mm. The definition of ANTs' FD will be checked and reported.
