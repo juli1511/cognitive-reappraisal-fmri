@@ -84,3 +84,21 @@ Diagnostics were run on sub-01 and sub-02 only. Disclosure: by this point the re
 - Region means are computed over voxels with valid data, and the number of voxels is reported per participant.
 - Sensitivity analysis: repeat the two main tests keeping only participants with coverage of at least 70% in both regions.
 - Head motion measure: mean framewise displacement (FD, in mm) returned by `ants.motion_correction` over all volumes of a session. A session is excluded if this mean exceeds 0.5 mm. The definition of ANTs' FD will be checked and reported.
+
+- 
+## Amendment 3, 2026-12-16 (before any group-level analysis)
+
+All 15 participants (sub-01 to sub-15) were processed and passed the exclusion rules. No group statistic has been computed yet.
+
+### Quality check (Look_Neg_Stim minus Look_Neutral_Stim)
+
+One-sample t-test across participants on each participant's region mean, in two regions: visual cortex (Harvard-Oxford lateral occipital cortex, both divisions, plus occipital pole, both sides, at least 25% probability) and the amygdala. Expected: more activity in visual cortex, possibly in the amygdala. Reported whatever the outcome. If no visual effect appears, timing, regions and model are checked and any change is documented here before the main contrast is computed. No change is made based on the main contrast.
+
+### Main tests (Reapp_Neg_Stim minus Look_Neg_Stim), alpha = 0.025 each
+
+- Inferior frontal gyrus: one-sample two-sided t-test on participant means. Reported: mean, standardized effect (dz), 97.5% confidence interval.
+- Amygdala: the same two-sided t-test, plus an equivalence test (two one-sided tests, TOST) with bounds of dz = -0.5 and +0.5, computed with the noncentral t distribution, alpha = 0.025 for each one-sided test. Possible conclusions: increases, decreases, equivalent, or inconclusive.
+
+### Sensitivity analysis
+
+Repeat both main tests keeping only participants with at least 70% coverage in both regions (all except sub-02).
