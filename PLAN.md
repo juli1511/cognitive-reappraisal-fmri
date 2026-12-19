@@ -127,3 +127,18 @@ Before this amendment, the following were seen: region means of the control and 
 ### Unchanged
 
 Hypothesis, thresholds, equivalence margin, exclusion rules (session motion 0.5 mm, participant coverage below 50% in either region, fewer than 4 usable sessions), region definitions, and the main and sensitivity tests of Amendment 3.
+
+
+## Amendment 5, 2026-12-19 (before orientation test)
+
+### Correction to Amendment 4
+
+The y-flip adopted in Amendment 4 rested on one run of one participant and on a tie in alignment fit. A full run of the pipeline with that flip on sub-01 and sub-02 (12 runs) did not place the all-images-versus-baseline effect in visual cortex (0 to 64 voxels per run, versus 441 to 3,973 in the frontal pole). A test of all 48 axis orders and flips on sub-01 run-02 found the three best fits tied (mutual information -0.3218, -0.3205, -0.3196): flips of x and y, flip of y, and swap of x and y with no flip. The choice in Amendment 4 is therefore not confirmed.
+
+### Orientation test and decision rule (fixed before running)
+
+The three tied candidates and a no-flip control are run through the full pipeline (motion correction, alignment, model) on sub-01 run-02, sub-02 run-01 and sub-04 run-02. For each, the all-images-versus-baseline contrast is thresholded at z = 3.1 and voxels are counted in visual cortex and in the frontal pole after normalization to MNI. This contrast compares none of the study conditions with each other and uses no result of the main contrast.
+
+- A candidate passes a run if it has more voxels in visual cortex than in the frontal pole.
+- The adopted orientation is the candidate that passes the most runs. Ties are broken by the largest total of (visual cortex voxels minus frontal pole voxels) across the three runs.
+- If no candidate passes at least 2 of 3 runs, the orientation is declared unresolved and the analysis is not continued with ds000108 as planned.
