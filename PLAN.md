@@ -142,3 +142,34 @@ The three tied candidates and a no-flip control are run through the full pipelin
 - A candidate passes a run if it has more voxels in visual cortex than in the frontal pole.
 - The adopted orientation is the candidate that passes the most runs. Ties are broken by the largest total of (visual cortex voxels minus frontal pole voxels) across the three runs.
 - If no candidate passes at least 2 of 3 runs, the orientation is declared unresolved and the analysis is not continued with ds000108 as planned.
+
+
+## Amendment 6, 2026-12-19 (before re-running the analysis)
+
+### Outcome of the orientation test (rule of Amendment 5 applied as written)
+
+Four configurations were run through the full pipeline on sub-01 run-02, sub-02 run-01 and sub-04 run-02, using the all-images-versus-baseline contrast (voxels above z = 3.1 after normalization to MNI, visual cortex versus frontal pole).
+
+- No change to the array (control): passes 3 of 3 runs (1958 vs 6, 796 vs 3, 2638 vs 6 voxels), total difference +5377.
+- Swap of x and y with no flip: passes 3 of 3 runs, total difference +401.
+- Flip of y: passes 0 of 3 (total -7262). Flip of x and y: passes 0 of 3 (total -5302).
+
+By the rule (most runs passed, ties broken by total difference), the control configuration is adopted.
+
+### Decision
+
+Each functional image is read as stored, with no flip and no axis reordering, and rebuilt with a plain header that has only the voxel sizes (no origin, no rotation). The y flip of Amendment 4 is withdrawn: it was a wrong decision based on one run and a tie. The reason the file's original header failed with ANTs has not been established. Left and right remain indistinguishable, so no left-right claim is made.
+
+### Changes
+
+- All 15 participants are re-run into a new results folder. All earlier results and all earlier motion values are discarded, including session exclusions based on them.
+- Framewise displacement values were stable (0.055 to 0.067 mm) in the adopted configuration and jumped in 4 of 9 runs of the other configurations. This is reported as an observation only.
+- The technical contrast (all images versus baseline) remains a check for every participant, with the flagging rule of Amendment 4.
+
+### Disclosure
+
+In addition to what was disclosed in Amendment 4: the group means of the control contrast from the first run (visual cortex -0.003, amygdala 0.059), which came from a wrong orientation, and the voxel counts of the technical contrast per run for sub-01 and sub-02. The main contrast (Reapp_Neg_Stim minus Look_Neg_Stim) has not been analyzed at group level.
+
+### Unchanged
+
+Hypothesis, thresholds, equivalence margin, exclusion rules (session motion 0.5 mm, participant coverage below 50% in either region, fewer than 4 usable sessions), region definitions, and the tests of Amendment 3.
