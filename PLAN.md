@@ -102,3 +102,28 @@ One-sample t-test across participants on each participant's region mean, in two 
 ### Sensitivity analysis
 
 Repeat both main tests keeping only participants with at least 70% coverage in both regions (all except sub-02).
+
+
+## Amendment 4, 2026-12-17 (before re-running the analysis)
+
+### What happened
+
+After processing 15 participants, the quality check (Look_Neg_Stim minus Look_Neutral_Stim) showed no visual cortex effect. A technical diagnostic on sub-01 run-01 (all images versus baseline, which compares none of the study's conditions) found a strong effect in native space, but 0 voxels in visual cortex after normalization to MNI and thousands in the frontal pole. The functional files carry no orientation information (qform and sform codes are 0), so the anterior-posterior axis was most likely inverted. A rigid alignment cannot correct this.
+
+### Decision
+
+Of the 8 possible axis flips of the functional image, the choice was made by mutual information between the aligned functional mean image and the participant's T1w. Flipping the y axis (anterior-posterior) and flipping y and x were the best fits (-0.3232 and -0.3242, a tie). The flip of y alone is adopted for all participants. This choice was confirmed, not made, by the voxel counts of the technical contrast (about 2,800 voxels in visual cortex and 22 in the frontal pole after the y flip). Left and right remain indistinguishable, so no left-right claim is made.
+
+### Changes
+
+- The y axis of every functional image is flipped before motion correction. Results are written to a new folder and the earlier results are discarded.
+- A technical contrast (all images versus baseline) is added and saved for every participant. It is reported as a check, never used to choose between participants. If any participant shows more voxels above z = 3.1 in the frontal pole than in visual cortex, that participant is flagged, and both main tests are also reported without them.
+- The quality-check result from the first run (no visual effect) was obtained with an incorrect orientation. It is discarded and will be reported as a failed first attempt.
+
+### Disclosure
+
+Before this amendment, the following were seen: region means of the control and main contrasts for sub-01 and sub-02 (earlier printed), the control contrast (Look_Neg_Stim minus Look_Neutral_Stim) of sub-01 run-01 in the diagnostics (z range and voxel counts), and the control group means of the first run (visual, amygdala). The main contrast (Reapp_Neg_Stim minus Look_Neg_Stim) has not been analyzed for any group-level statistic. No decision above used it.
+
+### Unchanged
+
+Hypothesis, thresholds, equivalence margin, exclusion rules (session motion 0.5 mm, participant coverage below 50% in either region, fewer than 4 usable sessions), region definitions, and the main and sensitivity tests of Amendment 3.
